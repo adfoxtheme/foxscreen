@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1412">
+  <title>Foxscreen — Screen recording and video editing</title>
+  <meta name="description" content="Record your screen, webcam and audio, then edit and export your video with Foxscreen.">
+  <link rel="icon" type="image/svg+xml" href="foxscreen-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Foxscreen home"><img src="foxscreen-logo.svg" alt="" width="36" height="36"><span>Foxscreen</span></a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#features" data-i18n="nav_features">Features</a><a href="#install" data-i18n="nav_how">How it works</a><a href="#downloads" data-i18n="nav_download">Download</a><a href="#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+        <div class="language-picker" id="language-picker">
+          <button class="language-trigger" id="language-trigger" type="button" aria-label="Language: English" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu">
+            <svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span class="language-current" id="language-current">English</span><span class="language-code" id="language-code">EN</span>
+            <svg class="language-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg>
+          </button>
+          <div class="language-menu" id="language-menu" role="menu" aria-label="Choose language" hidden>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-language="en" data-code="EN">English</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="vi" data-code="VN">Vietnamese</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="fr" data-code="FR">French</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="ko" data-code="KR">Korean</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="ja" data-code="JP">Japanese</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="zh" data-code="CN">Chinese</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="es" data-code="ES">Spanish</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="ru" data-code="RU">Russian</button>
+            <button class="language-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-language="th" data-code="TH">Thai</button>
+          </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <canvas class="hero-web" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> <span data-i18n="hero_kicker">Screen recording, made simple</span></p>
+            <h1 data-i18n-html="hero_title">Record your screen.<br><span>Make it yours.</span></h1>
+            <p class="hero-lede" data-i18n="hero_desc">Foxscreen helps you record your screen, webcam and audio, then edit and export your video in one app.</p>
+            <div class="hero-actions">
+              <a class="button" href="https://github.com/adfoxtheme/foxscreenbuild/releases/latest" aria-label="Download Foxscreen for Windows from the latest release"><img class="os-logo os-logo-windows" src="windows-logo.svg?v=2" alt=""><span data-i18n="download_windows">Download for Windows</span> <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="https://github.com/adfoxtheme/foxscreenbuild/releases/latest" aria-label="Download Foxscreen for macOS from the latest release"><img class="os-logo os-logo-apple" src="apple-logo.svg" alt=""><span data-i18n="download_macos">Download for macOS</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="free-note"><span data-i18n="free">Free to use</span> <span aria-hidden="true">·</span> Windows and macOS</p>
+          </div>
+          <div class="hero-art" aria-label="Foxscreen-inspired video editing board illustration">
+            <div class="edit-board">
+              <div class="edit-board-top"><span class="brand-mini">Foxscreen</span><span class="board-mode" data-i18n="board_mode">EDITING WORKSPACE</span><span class="board-rec"><i></i> REC</span></div>
+              <div class="edit-stage">
+                <div class="stage-corner corner-a"></div><div class="stage-corner corner-b"></div><div class="stage-corner corner-c"></div><div class="stage-corner corner-d"></div>
+                <div class="stage-landscape"><span class="landscape-sun"></span><span class="landscape-hill hill-back"></span><span class="landscape-hill hill-front"></span><span class="landscape-window"></span></div>
+                <div class="webcam-preview"><span class="webcam-head"></span><span class="webcam-body"></span><i></i></div>
+                <div class="stage-play">▶</div>
+              </div>
+              <div class="edit-timeline">
+                <div class="timeline-head"><span data-i18n="board_timeline">TIMELINE</span><span>00:18 <b>/</b> 01:24</span></div>
+                <div class="track-row"><span class="track-name">VIDEO</span><div class="clip clip-video"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="clip clip-video clip-short"><i></i><i></i><i></i></div></div>
+                <div class="track-row"><span class="track-name">CAM</span><div class="clip clip-cam"><i></i><i></i><i></i></div></div>
+                <div class="track-row"><span class="track-name">AUDIO</span><div class="clip clip-audio"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="timeline-cursor"></div>
+              </div>
+            </div>
+            <p class="art-caption" data-i18n="art_steps">Capture · Edit · Export</p>
+            <p class="illustration-note" data-i18n="visual_note">Vector concept illustration · not an app screenshot</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="features">
+        <div class="container">
+        <div class="section-heading"><p class="eyebrow" data-i18n="features_kicker">Technology and performance</p><h2 data-i18n="features_title">Technology for a smoother recording workflow.</h2><p data-i18n="features_desc">A Rust foundation, thoughtful resource use, and desktop builds for Windows and macOS.</p></div>
+          <div class="feature-grid feature-grid-three">
+            <article class="feature-card"><svg class="feature-art tech-art" viewBox="0 0 320 150" aria-hidden="true"><path class="tech-orbit" d="M92 75c0-33 30-59 68-59s68 26 68 59-30 59-68 59S92 108 92 75Z"/><path class="tech-orbit second" d="M109 75c0-25 23-45 51-45s51 20 51 45-23 45-51 45-51-20-51-45Z"/><path class="tech-link" d="M92 75H54m174 0h38M160 16V5m0 129v11"/><circle class="tech-node" cx="48" cy="75" r="5"/><circle class="tech-node" cx="272" cy="75" r="5"/><circle class="tech-node dim" cx="160" cy="5" r="4"/><circle class="tech-node dim" cx="160" cy="145" r="4"/><path class="tech-hex" d="m160 39 29 17v37l-29 18-29-18V56z"/><text class="tech-rust-label" x="160" y="83" text-anchor="middle">RUST</text></svg><h3 data-i18n="tech_rust_title">Rust-powered foundation</h3><p data-i18n="tech_rust_desc">Built on Rust for a dependable desktop recording experience.</p></article>
+            <article class="feature-card"><svg class="feature-art tech-art" viewBox="0 0 320 150" aria-hidden="true"><rect class="tech-chip" x="102" y="24" width="116" height="102" rx="16"/><path class="tech-pin" d="M122 12v12m24-12v12m24-12v12m24-12v12m-72 102v12m24-12v12m24-12v12m24-12v12M90 43h12m-12 22h12m-12 22h12m-12 22h12m116-66h12m-12 22h12m-12 22h12m-12 22h12"/><path class="tech-gauge" d="M132 85a28 28 0 0 1 56 0"/><path class="tech-gauge-base" d="M130 89h60"/><path class="tech-gauge-needle" d="m160 84 14-17"/><circle class="tech-gauge-dot" cx="160" cy="84" r="4"/><path class="tech-bars" d="M137 101h8m8 0h8m8 0h8m8 0h8"/><circle class="tech-spark" cx="246" cy="37" r="4"/><circle class="tech-spark small" cx="72" cy="112" r="3"/></svg><h3 data-i18n="tech_efficiency_title">Mindful system resource use</h3><p data-i18n="tech_efficiency_desc">Designed to keep capture and editing responsive while considering system resources.</p></article>
+            <article class="feature-card"><svg class="feature-art tech-art" viewBox="0 0 320 150" aria-hidden="true"><rect class="tech-platform-panel" x="38" y="25" width="244" height="100" rx="12"/><path class="tech-platform-line" d="M160 39v72"/><image href="windows-logo.svg?v=2" x="72" y="47" width="54" height="54"/><image href="apple-logo.svg" x="193" y="44" width="54" height="60"/><path class="tech-platform-dash" d="M135 75h50"/><circle class="tech-platform-node" cx="160" cy="75" r="5"/></svg><h3 data-i18n="tech_platform_title">Desktop builds for Windows and macOS</h3><p data-i18n="tech_platform_desc">Get Foxscreen for the desktop platform you use, with releases for Windows and macOS.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <div class="container">
+          <div class="section-heading"><p class="eyebrow" data-i18n="how_kicker">A simple flow</p><h2 data-i18n="how_title">Record. Edit. Share.</h2></div>
+          <ol class="steps"><li><svg class="step-art step-art-capture" viewBox="0 0 180 92" aria-hidden="true"><rect class="step-frame" x="15" y="10" width="108" height="68" rx="9"/><path class="step-line" d="M15 24h108"/><circle class="step-dot" cx="25" cy="17" r="2"/><circle class="step-dot dim" cx="33" cy="17" r="2"/><rect class="step-panel" x="29" y="35" width="43" height="29" rx="4"/><rect class="step-panel soft" x="80" y="35" width="29" height="29" rx="4"/><path class="step-cursor" d="m139 42 21 14-10 2 5 12-5 2-5-12-7 7z"/></svg><span>1</span><h3 data-i18n="step1_title">Choose what to capture</h3><p data-i18n="step1_desc">Select a screen or window, then choose webcam and audio options if needed.</p></li><li><svg class="step-art step-art-record" viewBox="0 0 180 92" aria-hidden="true"><rect class="step-frame" x="20" y="9" width="111" height="67" rx="9"/><path class="step-line" d="M20 23h111"/><path class="step-scene" d="m35 61 22-22 15 14 12-10 29 18"/><circle class="step-record" cx="146" cy="35" r="13"/><path class="step-ring" d="M146 13a22 22 0 1 1-15.6 6.5"/><rect class="step-track" x="31" y="81" width="95" height="5" rx="2.5"/><rect class="step-track-active" x="31" y="81" width="58" height="5" rx="2.5"/></svg><span>2</span><h3 data-i18n="step2_title">Record</h3><p data-i18n="step2_desc">Start your screen recording with the sources you selected.</p></li><li><svg class="step-art step-art-edit" viewBox="0 0 180 92" aria-hidden="true"><rect class="step-frame" x="16" y="11" width="148" height="66" rx="9"/><path class="step-line" d="M16 25h148"/><path class="step-track-line" d="M33 39h112M33 52h112M33 65h112"/><rect class="step-clip" x="39" y="34" width="45" height="10" rx="3"/><rect class="step-clip alternate" x="87" y="47" width="34" height="10" rx="3"/><rect class="step-clip" x="55" y="60" width="57" height="10" rx="3"/><path class="step-playhead" d="M90 29v43"/><path class="step-export" d="m139 54 9 9 16-19"/></svg><span>3</span><h3 data-i18n="step3_title">Edit and export</h3><p data-i18n="step3_desc">Review the timeline, make edits and export your video.</p></li></ol>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="downloads">
+        <div class="container">
+          <div class="section-heading"><p class="eyebrow" data-i18n="downloads_kicker">Get started</p><h2 data-i18n="downloads_title">Download Foxscreen.</h2><p data-i18n="downloads_desc">Choose your platform to find the latest available release.</p></div>
+          <div class="download-grid">
+            <article class="download-card"><h3 class="download-title"><img class="os-logo os-logo-windows" src="windows-logo.svg?v=2" alt=""><span>Windows</span></h3><p data-i18n="windows_desc">Get the current Windows installer from the latest release.</p><a class="button" href="https://github.com/adfoxtheme/foxscreenbuild/releases/latest"><img class="os-logo os-logo-windows" src="windows-logo.svg?v=2" alt=""><span data-i18n="download_windows">Download for Windows</span> <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/adfoxtheme/foxscreenbuild/releases" data-i18n="release_notes">View release notes</a></article>
+            <article class="download-card"><h3 class="download-title"><img class="os-logo os-logo-apple" src="apple-logo.svg" alt=""><span>macOS</span></h3><p data-i18n="macos_desc">Get the current macOS package from the latest release. Check the release details for supported hardware.</p><a class="button" href="https://github.com/adfoxtheme/foxscreenbuild/releases/latest"><img class="os-logo os-logo-apple" src="apple-logo.svg" alt=""><span data-i18n="download_macos">Download for macOS</span> <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/adfoxtheme/foxscreenbuild/releases" data-i18n="release_notes">View release notes</a></article>
+          </div>
+          <p class="download-footnote" data-i18n="free_closed">Foxscreen is free to use. The desktop app source code is closed source.</p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container faq-layout"><div class="faq-intro"><div class="section-heading"><p class="eyebrow" data-i18n="faq_kicker">FAQ</p><h2 data-i18n="faq_title">Good to know.</h2></div><div class="faq-visual"><svg class="faq-illustration" viewBox="0 0 116 92" role="img" aria-label="Question and answer illustration"><g class="faq-card-back"><rect x="12" y="12" width="68" height="48" rx="10"/><path d="m28 60-3 10 15-10"/></g><g class="faq-card-front"><rect x="37" y="28" width="66" height="48" rx="10"/><path d="m83 76 4 9-15-9"/><circle cx="70" cy="48" r="10"/><path class="faq-question" d="M67.5 45.5a2.8 2.8 0 1 1 4.9 1.9c-1.4 1.3-2.4 1.6-2.4 3.5M70 55.8v.2"/><path class="faq-line" d="M56 64h27"/></g><circle class="faq-spark" cx="100" cy="15" r="3"/><circle class="faq-spark" cx="19" cy="79" r="2"/></svg></div></div><div class="faq-list">
+          <details><summary data-i18n="faq1_q">Is Foxscreen free?</summary><p data-i18n="faq1_a">Yes. Foxscreen is free to use.</p></details>
+          <details><summary data-i18n="faq2_q">Which operating systems does Foxscreen support?</summary><p data-i18n="faq2_a">Foxscreen releases are provided for Windows and macOS. Check the latest release notes for package and hardware details.</p></details>
+          <details><summary data-i18n="faq3_q">Do I need an account?</summary><p data-i18n="faq3_a">Account requirements are not documented in this website project. Check the current app or release notes for the latest information.</p></details>
+          <details><summary data-i18n="faq4_q">Where are my videos saved?</summary><p data-i18n="faq4_a">The save location depends on the app’s export flow. Check the export dialog in Foxscreen for the location used for your video.</p></details>
+          <details><summary data-i18n="faq5_q">Where can I get the latest version?</summary><p data-i18n="faq5_a">Use the platform download buttons above to open the latest Foxscreen release on GitHub.</p></details>
+        </div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#top" aria-label="Foxscreen home"><img src="foxscreen-logo.svg" alt="" width="36" height="36"><span>Foxscreen</span></a><p data-i18n="footer_tagline">Record your screen. Make it yours.</p><div class="footer-links"><a href="#downloads" data-i18n="footer_downloads">Downloads</a><a href="https://github.com/adfoxtheme/foxscreenbuild/releases">GitHub Releases</a></div><p class="footer-legal" data-i18n="footer_legal">Free to use · Closed source</p></div></footer>
+  </div>
+  <script>
+    const copy = {
+      en: {
+        nav_features:'Features',nav_how:'How it works',nav_download:'Download',nav_faq:'FAQ',nav_get:'Get Foxscreen',hero_kicker:'Screen recording, made simple',hero_title:'Record your screen.<br><span>Make it yours.</span>',hero_desc:'Foxscreen helps you record your screen, webcam and audio, then edit and export your video in one app.',download_windows:'Download for Windows',download_macos:'Download for macOS',free:'Free to use',art_caption:'Your recording, in focus.',timeline:'TIMELINE',art_steps:'Capture · Edit · Export',visual_note:'Vector concept illustration · not an app screenshot',board_mode:'EDITING WORKSPACE',board_timeline:'TIMELINE',features_kicker:'Made for your workflow',features_title:'Technology for a smoother recording workflow.',features_desc:'A Rust foundation, thoughtful resource use, and desktop builds for Windows and macOS.',tech_rust_title:'Rust-powered foundation',tech_rust_desc:'Built on Rust for a dependable desktop recording experience.',tech_efficiency_title:'Mindful system resource use',tech_efficiency_desc:'Designed to keep capture and editing responsive while considering system resources.',tech_platform_title:'Desktop builds for Windows and macOS',tech_platform_desc:'Get Foxscreen for the desktop platform you use, with releases for Windows and macOS.',f1_title:'Screen or window',f1_desc:'Record the full screen or focus on a single window.',f2_title:'Webcam recording',f2_desc:'Include your webcam, choose a camera and preview it before recording.',f3_title:'Personalize the background',f3_desc:'Use a color or image behind your webcam, including an image you add.',f4_title:'Separate audio sources',f4_desc:'Record microphone and system audio separately when supported by your setup.',f5_title:'Timeline editing',f5_desc:'Preview your recording, trim it and remove sections on the timeline.',f6_title:'Fine-tune the look',f6_desc:'Adjust backgrounds, framing, cursor visibility, click effects and playback speed.',f7_title:'Export your video',f7_desc:'Choose from the video quality options available in the app. Feature availability can vary by platform.',how_kicker:'A simple flow',how_title:'From screen recording to finished video.',step1_title:'Choose what to capture',step1_desc:'Select a screen or window, then choose webcam and audio options if needed.',step2_title:'Record',step2_desc:'Start your screen recording with the sources you selected.',step3_title:'Edit and export',step3_desc:'Review the timeline, make edits and export your video.',downloads_kicker:'Get started',downloads_title:'Download Foxscreen.',downloads_desc:'Choose your platform to find the latest available release.',desktop:'For desktop',windows_desc:'Get the current Windows installer from the latest release.',macos_desc:'Get the current macOS package from the latest release. Check the release details for supported hardware.',release_notes:'View release notes',free_closed:'Foxscreen is free to use. The desktop app source code is closed source.',faq_kicker:'FAQ',faq_title:'Good to know.',faq1_q:'Is Foxscreen free?',faq1_a:'Yes. Foxscreen is free to use.',faq2_q:'Which operating systems does Foxscreen support?',faq2_a:'Foxscreen releases are provided for Windows and macOS. Check the latest release notes for package and hardware details.',faq3_q:'Do I need an account?',faq3_a:'Account requirements are not documented in this website project. Check the current app or release notes for the latest information.',faq4_q:'Where are my videos saved?',faq4_a:'The save location depends on the app’s export flow. Check the export dialog in Foxscreen for the location used for your video.',faq5_q:'Where can I get the latest version?',faq5_a:'Use the platform download buttons above to open the latest Foxscreen release on GitHub.',footer_tagline:'Record your screen. Make it yours.',footer_downloads:'Downloads',footer_legal:'Free to use · Closed source'
+      },
+      vi: {
+        nav_features:'Tính năng',nav_how:'Cách sử dụng',nav_download:'Tải xuống',nav_faq:'FAQ',nav_get:'Tải Foxscreen',hero_kicker:'Quay màn hình thật đơn giản',hero_title:'Quay màn hình.<br><span>Chỉnh theo cách của bạn.</span>',hero_desc:'Foxscreen giúp bạn quay màn hình, webcam và âm thanh, sau đó chỉnh sửa và xuất video trong cùng một ứng dụng.',download_windows:'Tải cho Windows',download_macos:'Tải cho macOS',free:'Miễn phí sử dụng',art_caption:'Bản ghi của bạn, rõ nét.',timeline:'DÒNG THỜI GIAN',art_steps:'Quay · Chỉnh sửa · Xuất',visual_note:'Minh họa vector · không phải ảnh chụp ứng dụng',board_mode:'KHÔNG GIAN DỰNG PHIM',board_timeline:'DÒNG THỜI GIAN',features_kicker:'Thiết kế cho quy trình của bạn',features_title:'Công nghệ cho trải nghiệm ghi hình mượt mà.',features_desc:'Nền tảng Rust, cách sử dụng tài nguyên có cân nhắc và bản desktop cho Windows, macOS.',tech_rust_title:'Nền tảng phát triển bằng Rust',tech_rust_desc:'Xây dựng trên Rust để mang lại trải nghiệm ghi hình desktop ổn định.',tech_efficiency_title:'Tối ưu việc sử dụng tài nguyên',tech_efficiency_desc:'Thiết kế để ghi và chỉnh sửa phản hồi tốt, đồng thời cân nhắc tài nguyên hệ thống.',tech_platform_title:'Bản desktop cho Windows và macOS',tech_platform_desc:'Tải Foxscreen cho nền tảng desktop bạn dùng, hiện có bản Windows và macOS.',f1_title:'Toàn màn hình hoặc cửa sổ',f1_desc:'Quay toàn bộ màn hình hoặc tập trung vào một cửa sổ.',f2_title:'Quay webcam',f2_desc:'Thêm webcam, chọn camera và xem trước trước khi quay.',f3_title:'Tùy chỉnh nền',f3_desc:'Dùng màu hoặc ảnh phía sau webcam, bao gồm ảnh do bạn thêm.',f4_title:'Tách nguồn âm thanh',f4_desc:'Ghi riêng micro và âm thanh hệ thống nếu thiết lập của bạn hỗ trợ.',f5_title:'Chỉnh sửa timeline',f5_desc:'Xem trước bản ghi, cắt và xóa đoạn trên timeline.',f6_title:'Tinh chỉnh khung hình',f6_desc:'Điều chỉnh nền, khung hình, con trỏ, hiệu ứng nhấp chuột và tốc độ phát.',f7_title:'Xuất video',f7_desc:'Chọn trong các tùy chọn chất lượng video có trong ứng dụng. Tính năng có thể khác nhau tùy nền tảng.',how_kicker:'Quy trình đơn giản',how_title:'Từ quay màn hình đến video hoàn chỉnh.',step1_title:'Chọn nội dung cần quay',step1_desc:'Chọn màn hình hoặc cửa sổ, rồi chọn webcam và âm thanh nếu cần.',step2_title:'Quay video',step2_desc:'Bắt đầu quay với các nguồn bạn đã chọn.',step3_title:'Chỉnh sửa và xuất',step3_desc:'Xem lại timeline, chỉnh sửa và xuất video.',downloads_kicker:'Bắt đầu ngay',downloads_title:'Tải Foxscreen.',downloads_desc:'Chọn nền tảng để xem bản phát hành mới nhất.',desktop:'Dành cho máy tính',windows_desc:'Tải bộ cài Windows hiện tại trong bản phát hành mới nhất.',macos_desc:'Tải gói macOS hiện tại. Xem ghi chú phát hành để biết phần cứng được hỗ trợ.',release_notes:'Xem ghi chú phát hành',free_closed:'Foxscreen miễn phí sử dụng. Mã nguồn ứng dụng desktop là mã nguồn đóng.',faq_kicker:'FAQ',faq_title:'Thông tin hữu ích.',faq1_q:'Foxscreen có miễn phí không?',faq1_a:'Có. Foxscreen miễn phí sử dụng.',faq2_q:'Foxscreen hỗ trợ hệ điều hành nào?',faq2_a:'Foxscreen có bản phát hành cho Windows và macOS. Xem ghi chú mới nhất để biết gói tải và phần cứng hỗ trợ.',faq3_q:'Tôi có cần tạo tài khoản không?',faq3_a:'Thông tin yêu cầu tài khoản chưa được ghi trong dự án website này. Hãy xem ứng dụng hoặc ghi chú phát hành hiện tại.',faq4_q:'Video được lưu ở đâu?',faq4_a:'Vị trí lưu tùy theo quy trình xuất của ứng dụng. Kiểm tra hộp thoại xuất trong Foxscreen để biết nơi lưu video.',faq5_q:'Tải phiên bản mới nhất ở đâu?',faq5_a:'Dùng nút tải theo nền tảng phía trên để mở bản phát hành Foxscreen mới nhất trên GitHub.',footer_tagline:'Quay màn hình. Chỉnh theo cách của bạn.',footer_downloads:'Tải xuống',footer_legal:'Miễn phí sử dụng · Mã nguồn đóng'
+      },
+      fr: {
+        nav_features:'Fonctionnalités',nav_how:'Utilisation',nav_download:'Télécharger',nav_faq:'FAQ',nav_get:'Obtenir Foxscreen',hero_kicker:'La capture d’écran, en toute simplicité',hero_title:'Enregistrez votre écran.<br><span>Faites-en votre vidéo.</span>',hero_desc:'Foxscreen enregistre votre écran, votre webcam et le son, puis vous permet de modifier et d’exporter la vidéo dans une seule application.',download_windows:'Télécharger pour Windows',download_macos:'Télécharger pour macOS',free:'Gratuit',art_caption:'Votre capture, mise en valeur.',timeline:'MONTAGE',art_steps:'Capturer · Modifier · Exporter',visual_note:'Illustration vectorielle · pas une capture de l’application',board_mode:'ESPACE DE MONTAGE',board_timeline:'TIMELINE',features_kicker:'Pensé pour votre flux de travail',features_title:'Une technologie pensée pour un enregistrement fluide.',features_desc:'Une base Rust, une utilisation raisonnée des ressources et des versions pour Windows et macOS.',tech_rust_title:'Une base développée en Rust',tech_rust_desc:'Rust constitue une base fiable pour l’expérience d’enregistrement sur ordinateur.',tech_efficiency_title:'Une utilisation raisonnée des ressources',tech_efficiency_desc:'Conçu pour garder la capture et le montage réactifs tout en tenant compte des ressources système.',tech_platform_title:'Versions pour Windows et macOS',tech_platform_desc:'Téléchargez Foxscreen pour votre ordinateur. Des versions sont proposées pour Windows et macOS.',f1_title:'Écran ou fenêtre',f1_desc:'Enregistrez tout l’écran ou concentrez-vous sur une fenêtre.',f2_title:'Capture webcam',f2_desc:'Ajoutez votre webcam, choisissez une caméra et prévisualisez-la avant l’enregistrement.',f3_title:'Personnalisez l’arrière-plan',f3_desc:'Utilisez une couleur ou une image derrière la webcam, y compris une image personnelle.',f4_title:'Sources audio séparées',f4_desc:'Enregistrez séparément le micro et le son du système si votre configuration le permet.',f5_title:'Montage sur la timeline',f5_desc:'Prévisualisez, coupez et supprimez des passages sur la timeline.',f6_title:'Ajustez le rendu',f6_desc:'Réglez le fond, le cadrage, le curseur, les clics et la vitesse de lecture.',f7_title:'Exportez votre vidéo',f7_desc:'Choisissez parmi les qualités vidéo disponibles dans l’application. Les fonctions peuvent varier selon la plateforme.',how_kicker:'Un parcours simple',how_title:'De l’enregistrement d’écran à la vidéo finale.',step1_title:'Choisissez la capture',step1_desc:'Sélectionnez un écran ou une fenêtre, puis la webcam et le son si nécessaire.',step2_title:'Enregistrez',step2_desc:'Lancez l’enregistrement avec les sources choisies.',step3_title:'Modifiez et exportez',step3_desc:'Vérifiez la timeline, apportez vos modifications et exportez.',downloads_kicker:'Commencer',downloads_title:'Télécharger Foxscreen.',downloads_desc:'Choisissez votre plateforme pour accéder à la dernière version.',desktop:'Pour ordinateur',windows_desc:'Téléchargez l’installateur Windows actuel depuis la dernière version.',macos_desc:'Téléchargez le paquet macOS actuel. Consultez les notes pour le matériel pris en charge.',release_notes:'Notes de version',free_closed:'Foxscreen est gratuit. Le code source de l’application de bureau est propriétaire.',faq_kicker:'FAQ',faq_title:'À savoir.',faq1_q:'Foxscreen est-il gratuit ?',faq1_a:'Oui. Foxscreen est gratuit.',faq2_q:'Quels systèmes Foxscreen prend-il en charge ?',faq2_a:'Foxscreen est proposé pour Windows et macOS. Consultez les notes de version pour les paquets et le matériel compatibles.',faq3_q:'Un compte est-il nécessaire ?',faq3_a:'Les exigences de compte ne sont pas documentées sur ce site. Consultez l’application ou les notes de version actuelles.',faq4_q:'Où mes vidéos sont-elles enregistrées ?',faq4_a:'L’emplacement dépend du processus d’exportation. Consultez la fenêtre d’exportation de Foxscreen.',faq5_q:'Où obtenir la dernière version ?',faq5_a:'Les boutons de téléchargement ouvrent la dernière version de Foxscreen sur GitHub.',footer_tagline:'Enregistrez votre écran. Faites-en votre vidéo.',footer_downloads:'Téléchargements',footer_legal:'Gratuit · Code source propriétaire'
+      },
+      ko: {
+        nav_features:'기능',nav_how:'사용 방법',nav_download:'다운로드',nav_faq:'FAQ',nav_get:'Foxscreen 받기',hero_kicker:'간편한 화면 녹화',hero_title:'화면을 녹화하고,<br><span>나만의 영상으로 만드세요.</span>',hero_desc:'Foxscreen에서 화면, 웹캠, 오디오를 녹화하고 한 앱에서 편집한 뒤 내보내세요.',download_windows:'Windows용 다운로드',download_macos:'macOS용 다운로드',free:'무료 사용',art_caption:'녹화 화면을 선명하게.',timeline:'타임라인',art_steps:'녹화 · 편집 · 내보내기',visual_note:'벡터 콘셉트 일러스트 · 앱 화면이 아닙니다',board_mode:'편집 작업 공간',board_timeline:'타임라인',features_kicker:'작업 흐름에 맞게',features_title:'더 원활한 녹화를 위한 기술.',features_desc:'Rust 기반 구조와 시스템 자원을 고려한 설계, Windows 및 macOS 데스크톱 버전을 제공합니다.',tech_rust_title:'Rust 기반 구조',tech_rust_desc:'Rust를 기반으로 안정적인 데스크톱 녹화 경험을 제공합니다.',tech_efficiency_title:'시스템 자원을 고려한 설계',tech_efficiency_desc:'시스템 자원을 고려하면서 녹화와 편집이 원활하도록 설계했습니다.',tech_platform_title:'Windows 및 macOS 데스크톱 버전',tech_platform_desc:'사용 중인 데스크톱 플랫폼에 맞춰 Windows 및 macOS 버전을 이용하세요.',f1_title:'전체 화면 또는 창',f1_desc:'전체 화면을 녹화하거나 하나의 창에 집중하세요.',f2_title:'웹캠 녹화',f2_desc:'웹캠을 포함하고 카메라를 선택해 녹화 전에 미리 보세요.',f3_title:'배경 맞춤 설정',f3_desc:'웹캠 뒤에 색상이나 이미지를 설정하고 직접 이미지를 추가하세요.',f4_title:'오디오 소스 분리',f4_desc:'환경에서 지원하는 경우 마이크와 시스템 오디오를 따로 녹음하세요.',f5_title:'타임라인 편집',f5_desc:'녹화를 미리 보고 타임라인에서 자르거나 구간을 삭제하세요.',f6_title:'화면 세부 조정',f6_desc:'배경, 프레임, 커서, 클릭 효과와 재생 속도를 조정하세요.',f7_title:'영상 내보내기',f7_desc:'앱에서 제공하는 화질 옵션을 선택하세요. 기능은 플랫폼마다 다를 수 있습니다.',how_kicker:'간단한 흐름',how_title:'화면 녹화부터 완성된 영상까지.',step1_title:'녹화 대상 선택',step1_desc:'화면이나 창을 선택하고 필요하면 웹캠과 오디오를 설정하세요.',step2_title:'녹화',step2_desc:'선택한 소스로 화면 녹화를 시작하세요.',step3_title:'편집 및 내보내기',step3_desc:'타임라인을 확인하고 편집한 뒤 영상을 내보내세요.',downloads_kicker:'시작하기',downloads_title:'Foxscreen 다운로드.',downloads_desc:'플랫폼을 선택해 최신 릴리스를 확인하세요.',desktop:'데스크톱용',windows_desc:'최신 릴리스에서 Windows 설치 파일을 받으세요.',macos_desc:'최신 macOS 패키지를 받으세요. 지원 하드웨어는 릴리스 정보를 확인하세요.',release_notes:'릴리스 노트 보기',free_closed:'Foxscreen은 무료로 사용할 수 있습니다. 데스크톱 앱 소스 코드는 비공개입니다.',faq_kicker:'FAQ',faq_title:'알아두면 좋은 정보.',faq1_q:'Foxscreen은 무료인가요?',faq1_a:'네. Foxscreen은 무료로 사용할 수 있습니다.',faq2_q:'Foxscreen은 어떤 운영체제를 지원하나요?',faq2_a:'Windows와 macOS용 릴리스가 제공됩니다. 패키지와 하드웨어 정보는 최신 릴리스 노트를 확인하세요.',faq3_q:'계정이 필요한가요?',faq3_a:'이 웹사이트 프로젝트에는 계정 요구 사항이 안내되어 있지 않습니다. 현재 앱이나 릴리스 노트를 확인하세요.',faq4_q:'영상은 어디에 저장되나요?',faq4_a:'저장 위치는 앱의 내보내기 과정에 따라 다릅니다. Foxscreen 내보내기 창에서 확인하세요.',faq5_q:'최신 버전은 어디서 받나요?',faq5_a:'위의 플랫폼별 다운로드 버튼으로 GitHub의 최신 Foxscreen 릴리스를 여세요.',footer_tagline:'화면을 녹화하고 나만의 영상으로 만드세요.',footer_downloads:'다운로드',footer_legal:'무료 사용 · 비공개 소스'
+      },
+      ja: {
+        nav_features:'機能',nav_how:'使い方',nav_download:'ダウンロード',nav_faq:'FAQ',nav_get:'Foxscreenを入手',hero_kicker:'シンプルな画面録画',hero_title:'画面を録画して、<br><span>自分らしい動画に。</span>',hero_desc:'Foxscreenなら画面、Webカメラ、音声を録画し、同じアプリで編集して書き出せます。',download_windows:'Windows版をダウンロード',download_macos:'macOS版をダウンロード',free:'無料で利用可能',art_caption:'録画をくっきりと。',timeline:'タイムライン',art_steps:'録画 · 編集 · 書き出し',visual_note:'ベクターイメージ · アプリ画面ではありません',board_mode:'編集ワークスペース',board_timeline:'タイムライン',features_kicker:'制作の流れに合わせて',features_title:'録画をより快適にするテクノロジー。',features_desc:'Rustを基盤とし、システム資源に配慮した設計で、WindowsとmacOSに対応します。',tech_rust_title:'Rustを基盤に開発',tech_rust_desc:'Rustを基盤に、安定したデスクトップ録画体験を目指しています。',tech_efficiency_title:'システム資源に配慮',tech_efficiency_desc:'システム資源に配慮しながら、録画や編集を快適に行えるよう設計しています。',tech_platform_title:'Windows・macOS向けデスクトップ版',tech_platform_desc:'お使いのデスクトップ環境に合わせて、Windows版またはmacOS版を利用できます。',f1_title:'画面全体またはウィンドウ',f1_desc:'画面全体、または特定のウィンドウを録画します。',f2_title:'Webカメラ録画',f2_desc:'カメラを選び、録画前にプレビューして映像に加えられます。',f3_title:'背景をカスタマイズ',f3_desc:'Webカメラの背景に色や画像を設定できます。画像の追加にも対応します。',f4_title:'音声ソースを分けて録音',f4_desc:'環境が対応している場合、マイクとシステム音声を別々に録音します。',f5_title:'タイムライン編集',f5_desc:'録画をプレビューし、タイムラインでトリミングや区間削除ができます。',f6_title:'見た目を調整',f6_desc:'背景、フレーム、カーソル、クリック効果、再生速度を調整します。',f7_title:'動画を書き出す',f7_desc:'アプリで利用できる画質オプションを選択します。機能はプラットフォームにより異なる場合があります。',how_kicker:'かんたんな流れ',how_title:'画面録画から完成動画まで。',step1_title:'録画対象を選択',step1_desc:'画面またはウィンドウを選び、必要に応じてWebカメラと音声を設定します。',step2_title:'録画',step2_desc:'選択したソースで画面録画を開始します。',step3_title:'編集して書き出す',step3_desc:'タイムラインを確認して編集し、動画を書き出します。',downloads_kicker:'さっそく始める',downloads_title:'Foxscreenをダウンロード。',downloads_desc:'プラットフォームを選んで最新リリースを確認してください。',desktop:'デスクトップ向け',windows_desc:'最新リリースからWindowsインストーラーを入手できます。',macos_desc:'最新のmacOSパッケージを入手できます。対応ハードウェアはリリース情報をご確認ください。',release_notes:'リリースノートを見る',free_closed:'Foxscreenは無料で利用できます。デスクトップアプリのソースコードは非公開です。',faq_kicker:'FAQ',faq_title:'よくある情報。',faq1_q:'Foxscreenは無料ですか？',faq1_a:'はい。Foxscreenは無料で利用できます。',faq2_q:'対応OSを教えてください。',faq2_a:'WindowsとmacOS向けのリリースがあります。パッケージと対応ハードウェアは最新のリリースノートをご確認ください。',faq3_q:'アカウントは必要ですか？',faq3_a:'このウェブサイトのプロジェクトにはアカウント要件の記載がありません。アプリまたは最新のリリースノートをご確認ください。',faq4_q:'動画はどこに保存されますか？',faq4_a:'保存先はアプリの書き出し手順によって異なります。Foxscreenの書き出し画面をご確認ください。',faq5_q:'最新版はどこで入手できますか？',faq5_a:'上のプラットフォーム別ボタンからGitHubの最新Foxscreenリリースを開けます。',footer_tagline:'画面を録画して、自分らしい動画に。',footer_downloads:'ダウンロード',footer_legal:'無料 · ソースコード非公開'
+      },
+      zh: {
+        nav_features:'功能',nav_how:'使用方法',nav_download:'下载',nav_faq:'常见问题',nav_get:'获取 Foxscreen',hero_kicker:'轻松录制屏幕',hero_title:'录制屏幕。<br><span>制作专属视频。</span>',hero_desc:'Foxscreen 可录制屏幕、摄像头和音频，并在同一应用中编辑和导出视频。',download_windows:'下载 Windows 版',download_macos:'下载 macOS 版',free:'免费使用',art_caption:'让录制内容清晰呈现。',timeline:'时间线',art_steps:'录制 · 编辑 · 导出',visual_note:'矢量概念插图 · 并非应用截图',board_mode:'编辑工作区',board_timeline:'时间线',features_kicker:'贴合你的工作流程',features_title:'让录制体验更流畅的技术。',features_desc:'以 Rust 为基础，兼顾系统资源，并提供 Windows 和 macOS 桌面版本。',tech_rust_title:'基于 Rust 构建',tech_rust_desc:'以 Rust 为基础，为桌面录制体验提供可靠支撑。',tech_efficiency_title:'兼顾系统资源',tech_efficiency_desc:'设计时考虑系统资源，让录制和编辑保持流畅响应。',tech_platform_title:'支持 Windows 和 macOS',tech_platform_desc:'根据使用的桌面平台获取 Foxscreen，目前提供 Windows 和 macOS 版本。',f1_title:'全屏或窗口',f1_desc:'录制整个屏幕，或专注于单个窗口。',f2_title:'摄像头录制',f2_desc:'添加摄像头、选择设备，并在录制前预览。',f3_title:'自定义背景',f3_desc:'为摄像头设置纯色或图片背景，也可添加自己的图片。',f4_title:'分开录制音频来源',f4_desc:'在设备支持时，分别录制麦克风和系统音频。',f5_title:'时间线编辑',f5_desc:'预览录制内容，在时间线上剪切或删除片段。',f6_title:'调整画面效果',f6_desc:'调整背景、画面框、光标、点击效果和播放速度。',f7_title:'导出视频',f7_desc:'选择应用中提供的视频画质选项。功能可能因平台而异。',how_kicker:'简单流程',how_title:'从屏幕录制到成品视频。',step1_title:'选择录制内容',step1_desc:'选择屏幕或窗口，并按需设置摄像头和音频。',step2_title:'开始录制',step2_desc:'使用已选来源开始屏幕录制。',step3_title:'编辑并导出',step3_desc:'检查时间线、进行编辑并导出视频。',downloads_kicker:'开始使用',downloads_title:'下载 Foxscreen。',downloads_desc:'选择平台以查看最新版本。',desktop:'桌面版',windows_desc:'从最新版本获取当前 Windows 安装程序。',macos_desc:'获取当前 macOS 安装包。支持的硬件请查看版本说明。',release_notes:'查看版本说明',free_closed:'Foxscreen 可免费使用。桌面应用程序源代码为闭源。',faq_kicker:'常见问题',faq_title:'实用信息。',faq1_q:'Foxscreen 免费吗？',faq1_a:'是的，Foxscreen 可免费使用。',faq2_q:'Foxscreen 支持哪些操作系统？',faq2_a:'Foxscreen 提供 Windows 和 macOS 版本。安装包和硬件详情请查看最新版本说明。',faq3_q:'需要注册账户吗？',faq3_a:'此网站项目未说明账户要求。请查看当前应用或版本说明。',faq4_q:'视频保存在哪里？',faq4_a:'保存位置取决于应用的导出流程。请查看 Foxscreen 的导出窗口。',faq5_q:'在哪里获取最新版本？',faq5_a:'点击上方平台下载按钮，即可打开 GitHub 上最新的 Foxscreen 版本。',footer_tagline:'录制屏幕，制作专属视频。',footer_downloads:'下载',footer_legal:'免费使用 · 闭源'
+      },
+      es: {
+        nav_features:'Funciones',nav_how:'Cómo funciona',nav_download:'Descargar',nav_faq:'Preguntas frecuentes',nav_get:'Descargar Foxscreen',hero_kicker:'Grabar la pantalla, así de fácil',hero_title:'Graba tu pantalla.<br><span>Hazla tuya.</span>',hero_desc:'Foxscreen graba tu pantalla, cámara web y audio; después puedes editar y exportar el vídeo en la misma aplicación.',download_windows:'Descargar para Windows',download_macos:'Descargar para macOS',free:'Gratis',art_caption:'Tu grabación, en primer plano.',timeline:'LÍNEA DE TIEMPO',art_steps:'Grabar · Editar · Exportar',visual_note:'Ilustración vectorial · no es una captura de la aplicación',board_mode:'ESPACIO DE EDICIÓN',board_timeline:'LÍNEA DE TIEMPO',features_kicker:'Diseñado para tu flujo de trabajo',features_title:'Tecnología para grabar con fluidez.',features_desc:'Una base en Rust, uso consciente de recursos y versiones de escritorio para Windows y macOS.',tech_rust_title:'Una base desarrollada con Rust',tech_rust_desc:'Rust ofrece una base sólida para una experiencia de grabación de escritorio fiable.',tech_efficiency_title:'Uso responsable de recursos',tech_efficiency_desc:'Diseñado para mantener ágil la captura y edición teniendo en cuenta los recursos del sistema.',tech_platform_title:'Versiones para Windows y macOS',tech_platform_desc:'Descarga Foxscreen para tu plataforma de escritorio, con versiones para Windows y macOS.',f1_title:'Pantalla o ventana',f1_desc:'Graba toda la pantalla o céntrate en una ventana.',f2_title:'Grabación con cámara web',f2_desc:'Añade la cámara, elige un dispositivo y prévisualízalo antes de grabar.',f3_title:'Personaliza el fondo',f3_desc:'Usa un color o una imagen detrás de la cámara, también imágenes propias.',f4_title:'Fuentes de audio separadas',f4_desc:'Graba por separado el micrófono y el audio del sistema si tu equipo lo permite.',f5_title:'Edición en la línea de tiempo',f5_desc:'Previsualiza, recorta y elimina fragmentos en la línea de tiempo.',f6_title:'Ajusta el aspecto',f6_desc:'Modifica fondos, encuadre, cursor, efectos de clic y velocidad de reproducción.',f7_title:'Exporta tu vídeo',f7_desc:'Elige entre las opciones de calidad disponibles en la aplicación. Las funciones pueden variar según la plataforma.',how_kicker:'Un proceso sencillo',how_title:'De la grabación de pantalla al vídeo final.',step1_title:'Elige qué capturar',step1_desc:'Selecciona una pantalla o ventana y, si quieres, configura cámara y audio.',step2_title:'Graba',step2_desc:'Inicia la grabación con las fuentes que hayas elegido.',step3_title:'Edita y exporta',step3_desc:'Revisa la línea de tiempo, edita y exporta el vídeo.',downloads_kicker:'Empieza ahora',downloads_title:'Descarga Foxscreen.',downloads_desc:'Elige tu plataforma para ver la versión más reciente.',desktop:'Para escritorio',windows_desc:'Obtén el instalador actual de Windows desde la última versión.',macos_desc:'Obtén el paquete actual de macOS. Consulta las notas para ver el hardware compatible.',release_notes:'Ver notas de la versión',free_closed:'Foxscreen es gratis. El código fuente de la aplicación de escritorio es cerrado.',faq_kicker:'Preguntas frecuentes',faq_title:'Información útil.',faq1_q:'¿Foxscreen es gratis?',faq1_a:'Sí. Foxscreen es gratis.',faq2_q:'¿Qué sistemas operativos admite Foxscreen?',faq2_a:'Hay versiones de Foxscreen para Windows y macOS. Consulta las notas para conocer los paquetes y el hardware compatibles.',faq3_q:'¿Necesito una cuenta?',faq3_a:'Este proyecto web no documenta los requisitos de cuenta. Consulta la aplicación o las notas de la versión actual.',faq4_q:'¿Dónde se guardan mis vídeos?',faq4_a:'La ubicación depende del proceso de exportación de la aplicación. Compruébala en el cuadro de exportación de Foxscreen.',faq5_q:'¿Dónde consigo la versión más reciente?',faq5_a:'Los botones de descarga abren la última versión de Foxscreen en GitHub.',footer_tagline:'Graba tu pantalla. Hazla tuya.',footer_downloads:'Descargas',footer_legal:'Gratis · Código cerrado'
+      },
+      ru: {
+        nav_features:'Возможности',nav_how:'Как это работает',nav_download:'Скачать',nav_faq:'Вопросы',nav_get:'Скачать Foxscreen',hero_kicker:'Запись экрана без лишних сложностей',hero_title:'Запишите экран.<br><span>Создайте своё видео.</span>',hero_desc:'Foxscreen записывает экран, веб-камеру и звук, а затем позволяет отредактировать и экспортировать видео в одном приложении.',download_windows:'Скачать для Windows',download_macos:'Скачать для macOS',free:'Бесплатно',art_caption:'Ваша запись — в фокусе.',timeline:'ТАЙМЛАЙН',art_steps:'Запись · Монтаж · Экспорт',visual_note:'Векторная иллюстрация · не снимок приложения',board_mode:'РАБОЧЕЕ ПРОСТРАНСТВО',board_timeline:'ТАЙМЛАЙН',features_kicker:'Для вашего рабочего процесса',features_title:'Технологии для комфортной записи.',features_desc:'Основа на Rust, бережное отношение к ресурсам и версии для Windows и macOS.',tech_rust_title:'Основа на Rust',tech_rust_desc:'Rust служит надёжной основой для записи на компьютере.',tech_efficiency_title:'Рациональное использование ресурсов',tech_efficiency_desc:'Запись и монтаж спроектированы с учётом отзывчивости и системных ресурсов.',tech_platform_title:'Версии для Windows и macOS',tech_platform_desc:'Скачайте Foxscreen для своей платформы. Доступны версии для Windows и macOS.',f1_title:'Весь экран или окно',f1_desc:'Записывайте весь экран или выберите отдельное окно.',f2_title:'Запись с веб-камеры',f2_desc:'Добавьте веб-камеру, выберите устройство и проверьте изображение перед записью.',f3_title:'Настройка фона',f3_desc:'Используйте цвет или изображение на фоне веб-камеры, в том числе своё.',f4_title:'Раздельные источники звука',f4_desc:'Записывайте микрофон и системный звук отдельно, если это поддерживает ваша система.',f5_title:'Монтаж на таймлайне',f5_desc:'Просматривайте запись, обрезайте и удаляйте фрагменты на таймлайне.',f6_title:'Настройка изображения',f6_desc:'Настраивайте фон, кадрирование, курсор, эффекты кликов и скорость воспроизведения.',f7_title:'Экспорт видео',f7_desc:'Выбирайте доступное в приложении качество видео. Возможности могут различаться на платформах.',how_kicker:'Простой процесс',how_title:'От записи экрана до готового видео.',step1_title:'Выберите, что записывать',step1_desc:'Выберите экран или окно, затем при необходимости настройте веб-камеру и звук.',step2_title:'Запишите',step2_desc:'Начните запись с выбранными источниками.',step3_title:'Отредактируйте и экспортируйте',step3_desc:'Проверьте таймлайн, внесите правки и экспортируйте видео.',downloads_kicker:'Начать',downloads_title:'Скачать Foxscreen.',downloads_desc:'Выберите платформу, чтобы открыть последнюю версию.',desktop:'Для компьютера',windows_desc:'Загрузите актуальный установщик Windows из последнего релиза.',macos_desc:'Загрузите актуальный пакет macOS. Поддерживаемое оборудование указано в описании релиза.',release_notes:'Открыть описание релиза',free_closed:'Foxscreen бесплатен. Исходный код настольного приложения закрыт.',faq_kicker:'Вопросы и ответы',faq_title:'Полезно знать.',faq1_q:'Foxscreen бесплатен?',faq1_a:'Да. Foxscreen можно использовать бесплатно.',faq2_q:'Какие системы поддерживает Foxscreen?',faq2_a:'Релизы Foxscreen доступны для Windows и macOS. Подробности о пакетах и оборудовании смотрите в последнем описании релиза.',faq3_q:'Нужна ли учётная запись?',faq3_a:'Требования к учётной записи не описаны в проекте этого сайта. Проверьте приложение или описание текущего релиза.',faq4_q:'Где сохраняются видео?',faq4_a:'Место сохранения зависит от процесса экспорта в приложении. Проверьте окно экспорта Foxscreen.',faq5_q:'Где скачать последнюю версию?',faq5_a:'Кнопки загрузки выше открывают последний релиз Foxscreen на GitHub.',footer_tagline:'Запишите экран. Создайте своё видео.',footer_downloads:'Загрузки',footer_legal:'Бесплатно · Закрытый исходный код'
+      },
+      th: {
+        nav_features:'ฟีเจอร์',nav_how:'วิธีใช้งาน',nav_download:'ดาวน์โหลด',nav_faq:'คำถามที่พบบ่อย',nav_get:'ดาวน์โหลด Foxscreen',hero_kicker:'บันทึกหน้าจอได้ง่าย ๆ',hero_title:'บันทึกหน้าจอ<br><span>แล้วสร้างวิดีโอในแบบคุณ</span>',hero_desc:'Foxscreen ช่วยบันทึกหน้าจอ เว็บแคม และเสียง จากนั้นแก้ไขและส่งออกวิดีโอได้ในแอปเดียว',download_windows:'ดาวน์โหลดสำหรับ Windows',download_macos:'ดาวน์โหลดสำหรับ macOS',free:'ใช้ฟรี',art_caption:'โฟกัสที่ผลงานของคุณ',timeline:'ไทม์ไลน์',art_steps:'บันทึก · แก้ไข · ส่งออก',visual_note:'ภาพประกอบเวกเตอร์ · ไม่ใช่ภาพหน้าจอแอป',board_mode:'พื้นที่ตัดต่อ',board_timeline:'ไทม์ไลน์',features_kicker:'ออกแบบมาเพื่อเวิร์กโฟลว์ของคุณ',features_title:'เทคโนโลยีเพื่อการบันทึกที่ลื่นไหล',features_desc:'พัฒนาด้วย Rust ออกแบบโดยคำนึงถึงทรัพยากรระบบ และมีเวอร์ชันสำหรับ Windows กับ macOS',tech_rust_title:'พื้นฐานพัฒนาด้วย Rust',tech_rust_desc:'ใช้ Rust เป็นพื้นฐานเพื่อประสบการณ์บันทึกหน้าจอบนเดสก์ท็อปที่เชื่อถือได้',tech_efficiency_title:'คำนึงถึงการใช้ทรัพยากรระบบ',tech_efficiency_desc:'ออกแบบให้การบันทึกและตัดต่อทำงานได้ลื่นไหล โดยคำนึงถึงทรัพยากรระบบ',tech_platform_title:'เวอร์ชันเดสก์ท็อปสำหรับ Windows และ macOS',tech_platform_desc:'ดาวน์โหลด Foxscreen สำหรับแพลตฟอร์มเดสก์ท็อปที่ใช้ได้ ทั้ง Windows และ macOS',f1_title:'ทั้งหน้าจอหรือหน้าต่าง',f1_desc:'บันทึกทั้งหน้าจอหรือเลือกหน้าต่างเดียว',f2_title:'บันทึกเว็บแคม',f2_desc:'เพิ่มเว็บแคม เลือกกล้อง และดูตัวอย่างก่อนเริ่มบันทึก',f3_title:'ปรับแต่งพื้นหลัง',f3_desc:'ใช้สีหรือภาพเป็นพื้นหลังเว็บแคม รวมถึงภาพที่คุณเพิ่มเอง',f4_title:'แยกแหล่งเสียง',f4_desc:'บันทึกเสียงไมโครโฟนและเสียงระบบแยกกันเมื่ออุปกรณ์รองรับ',f5_title:'แก้ไขบนไทม์ไลน์',f5_desc:'ดูตัวอย่าง ตัดแต่ง และลบช่วงวิดีโอบนไทม์ไลน์',f6_title:'ปรับแต่งภาพ',f6_desc:'ปรับพื้นหลัง กรอบภาพ เคอร์เซอร์ เอฟเฟกต์คลิก และความเร็วเล่น',f7_title:'ส่งออกวิดีโอ',f7_desc:'เลือกคุณภาพวิดีโอจากตัวเลือกในแอป ฟีเจอร์อาจแตกต่างกันตามแพลตฟอร์ม',how_kicker:'ขั้นตอนง่าย ๆ',how_title:'จากบันทึกหน้าจอสู่คลิปวิดีโอที่เสร็จสมบูรณ์',step1_title:'เลือกสิ่งที่จะบันทึก',step1_desc:'เลือกหน้าจอหรือหน้าต่าง แล้วตั้งค่าเว็บแคมและเสียงหากต้องการ',step2_title:'บันทึก',step2_desc:'เริ่มบันทึกหน้าจอด้วยแหล่งสัญญาณที่เลือก',step3_title:'แก้ไขและส่งออก',step3_desc:'ตรวจดูไทม์ไลน์ แก้ไข และส่งออกวิดีโอ',downloads_kicker:'เริ่มต้นใช้งาน',downloads_title:'ดาวน์โหลด Foxscreen',downloads_desc:'เลือกแพลตฟอร์มเพื่อดูรุ่นล่าสุด',desktop:'สำหรับเดสก์ท็อป',windows_desc:'ดาวน์โหลดตัวติดตั้ง Windows ปัจจุบันจากรีลีสล่าสุด',macos_desc:'ดาวน์โหลดแพ็กเกจ macOS ปัจจุบัน ดูรายละเอียดรีลีสสำหรับฮาร์ดแวร์ที่รองรับ',release_notes:'ดูบันทึกการอัปเดต',free_closed:'Foxscreen ใช้งานได้ฟรี ซอร์สโค้ดแอปเดสก์ท็อปเป็นซอร์สโค้ดปิด',faq_kicker:'คำถามที่พบบ่อย',faq_title:'ข้อมูลน่ารู้',faq1_q:'Foxscreen ใช้ฟรีไหม',faq1_a:'ใช่ Foxscreen ใช้งานได้ฟรี',faq2_q:'Foxscreen รองรับระบบปฏิบัติการใดบ้าง',faq2_a:'มีรีลีสสำหรับ Windows และ macOS ดูรายละเอียดแพ็กเกจและฮาร์ดแวร์ในบันทึกรีลีสล่าสุด',faq3_q:'ต้องมีบัญชีหรือไม่',faq3_a:'โปรเจกต์เว็บไซต์นี้ไม่ได้ระบุข้อกำหนดบัญชี โปรดตรวจสอบแอปหรือบันทึกรีลีสปัจจุบัน',faq4_q:'วิดีโอของฉันบันทึกไว้ที่ไหน',faq4_a:'ตำแหน่งบันทึกขึ้นอยู่กับขั้นตอนส่งออกของแอป โปรดตรวจดูหน้าต่างส่งออกใน Foxscreen',faq5_q:'ดาวน์โหลดเวอร์ชันล่าสุดได้ที่ไหน',faq5_a:'ปุ่มดาวน์โหลดด้านบนจะเปิดรีลีส Foxscreen ล่าสุดบน GitHub',footer_tagline:'บันทึกหน้าจอ แล้วสร้างวิดีโอในแบบคุณ',footer_downloads:'ดาวน์โหลด',footer_legal:'ใช้ฟรี · ซอร์สโค้ดปิด'
+      }
+    };
+    const languagePicker = document.querySelector('#language-picker');
+    const languageTrigger = document.querySelector('#language-trigger');
+    const languageMenu = document.querySelector('#language-menu');
+    const languageCurrent = document.querySelector('#language-current');
+    const languageCode = document.querySelector('#language-code');
+    const languageOptions = [...document.querySelectorAll('.language-option')];
+    const languageCodes = { en:'EN', vi:'VN', fr:'FR', ko:'KR', ja:'JP', zh:'CN', es:'ES', ru:'RU', th:'TH' };
+    const pageTitles = {
+      en:'Foxscreen — Screen recording and video editing', vi:'Foxscreen — Quay màn hình và chỉnh sửa video', fr:'Foxscreen — Capture d’écran et montage vidéo', ko:'Foxscreen — 화면 녹화 및 영상 편집', ja:'Foxscreen — 画面録画と動画編集', zh:'Foxscreen — 屏幕录制与视频编辑', es:'Foxscreen — Grabación de pantalla y edición de vídeo', ru:'Foxscreen — Запись экрана и монтаж видео', th:'Foxscreen — บันทึกหน้าจอและตัดต่อวิดีโอ'
+    };
+    const applyLanguage = (language) => {
+      const strings = copy[language] || copy.en;
+      document.documentElement.lang = language;
+      document.title = pageTitles[language] || pageTitles.en;
+      document.querySelectorAll('[data-i18n]').forEach((element) => {
+        const value = strings[element.dataset.i18n];
+        if (value) element.textContent = value;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+        const value = strings[element.dataset.i18nHtml];
+        if (value) element.innerHTML = value;
+      });
+      document.querySelectorAll('.hero-actions .button').forEach((element, index) => {
+        element.setAttribute('aria-label', `${index === 0 ? strings.download_windows : strings.download_macos} — Foxscreen`);
+      });
+      const activeOption = languageOptions.find((option) => option.dataset.language === language) || languageOptions[0];
+      const languageName = activeOption.textContent.trim();
+      languageCurrent.textContent = languageName;
+      languageCode.textContent = languageCodes[language] || 'EN';
+      languageTrigger.setAttribute('aria-label', `Language: ${languageName}`);
+      languageOptions.forEach((option) => option.setAttribute('aria-checked', String(option === activeOption)));
+      try { localStorage.setItem('foxscreen-language', language); } catch (error) {}
+    };
+    let savedLanguage = 'en';
+    try { savedLanguage = localStorage.getItem('foxscreen-language') || 'en'; } catch (error) {}
+    applyLanguage(copy[savedLanguage] ? savedLanguage : 'en');
+
+    const closeLanguageMenu = (restoreFocus = false) => {
+      languageMenu.hidden = true;
+      languageTrigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) languageTrigger.focus();
+    };
+    const openLanguageMenu = () => {
+      languageMenu.hidden = false;
+      languageTrigger.setAttribute('aria-expanded', 'true');
+      const selected = languageOptions.find((option) => option.getAttribute('aria-checked') === 'true') || languageOptions[0];
+      selected.focus();
+    };
+    languageTrigger.addEventListener('click', () => {
+      if (languageMenu.hidden) openLanguageMenu();
+      else closeLanguageMenu();
+    });
+    languageTrigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openLanguageMenu();
+      }
+    });
+    languageMenu.addEventListener('click', (event) => {
+      const option = event.target.closest('.language-option');
+      if (!option) return;
+      applyLanguage(option.dataset.language);
+      closeLanguageMenu(true);
+    });
+    languageMenu.addEventListener('keydown', (event) => {
+      const currentIndex = languageOptions.indexOf(document.activeElement);
+      let nextIndex = currentIndex;
+      if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % languageOptions.length;
+      else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + languageOptions.length) % languageOptions.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = languageOptions.length - 1;
+      else if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLanguageMenu(true);
+        return;
+      } else return;
+      event.preventDefault();
+      languageOptions[nextIndex].focus();
+    });
+    languagePicker.addEventListener('focusout', (event) => {
+      if (!languagePicker.contains(event.relatedTarget) && !languageMenu.hidden) closeLanguageMenu();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!languagePicker.contains(event.target) && !languageMenu.hidden) closeLanguageMenu();
+    });
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.site-nav');
+    menuButton.addEventListener('click', () => {
+      const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!expanded));
+      navigation.classList.toggle('is-open', !expanded);
+    });
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuButton.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('is-open');
+      }
+    });
+    const animatedItems = document.querySelectorAll('.feature-card, .steps li, .download-card');
+    if ('IntersectionObserver' in window) {
+      document.body.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      animatedItems.forEach((item) => revealObserver.observe(item));
+    }
+  </script>
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const canvas = document.querySelector('.hero-web');
+      if (!hero || !canvas) return;
+
+      const context = canvas.getContext('2d');
+      if (!context) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pointer = { x: -1000, y: -1000, active: false };
+      let points = [];
+      let edges = [];
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+      let time = 0;
+
+      const seed = (index) => {
+        const value = Math.sin(index * 127.1 + 311.7) * 43758.5453;
+        return value - Math.floor(value);
+      };
+
+      const resize = () => {
+        const bounds = hero.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const spacing = width < 680 ? 78 : 108;
+        const columns = Math.ceil(width / spacing) + 1;
+        const rows = Math.ceil(height / spacing) + 1;
+        points = [];
+        for (let row = 0; row < rows; row += 1) {
+          for (let column = 0; column < columns; column += 1) {
+            const index = row * columns + column;
+            points.push({
+              x: column * spacing + (seed(index + 1) - .5) * spacing * .5,
+              y: row * spacing + (seed(index + 79) - .5) * spacing * .5,
+              phase: seed(index + 191) * Math.PI * 2
+            });
+          }
+        }
+
+        edges = [];
+        const reach = spacing * 1.48;
+        for (let i = 0; i < points.length; i += 1) {
+          for (let j = i + 1; j < points.length; j += 1) {
+            const dx = points[i].x - points[j].x;
+            const dy = points[i].y - points[j].y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < reach) edges.push([i, j, distance]);
+          }
+        }
+        draw();
+      };
+
+      const draw = () => {
+        context.clearRect(0, 0, width, height);
+        const positions = points.map((point) => {
+          const drift = reducedMotion ? 0 : Math.sin(time + point.phase) * 1.2;
+          let x = point.x + drift;
+          let y = point.y + drift * .7;
+          if (pointer.active) {
+            const dx = pointer.x - x;
+            const dy = pointer.y - y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 185 && distance > 0) {
+              const pull = (1 - distance / 185) * 10;
+              x += dx / distance * pull;
+              y += dy / distance * pull;
+            }
+          }
+          return { x, y };
+        });
+
+        edges.forEach(([from, to, distance]) => {
+          const a = positions[from];
+          const b = positions[to];
+          const midpointX = (a.x + b.x) / 2;
+          const midpointY = (a.y + b.y) / 2;
+          const nearPointer = pointer.active
+            ? Math.max(0, 1 - Math.hypot(pointer.x - midpointX, pointer.y - midpointY) / 210)
+            : 0;
+          const baseOpacity = Math.max(0.035, 0.105 - distance / 2500);
+          context.strokeStyle = `rgba(112, 205, 166, ${baseOpacity + nearPointer * .22})`;
+          context.lineWidth = .7 + nearPointer * .55;
+          context.beginPath();
+          context.moveTo(a.x, a.y);
+          context.lineTo(b.x, b.y);
+          context.stroke();
+        });
+
+        if (pointer.active) {
+          positions.forEach((point) => {
+            const distance = Math.hypot(pointer.x - point.x, pointer.y - point.y);
+            if (distance > 175) return;
+            const glow = 1 - distance / 175;
+            context.strokeStyle = `rgba(143, 225, 188, ${glow * .24})`;
+            context.lineWidth = .65;
+            context.beginPath();
+            context.moveTo(pointer.x, pointer.y);
+            context.lineTo(point.x, point.y);
+            context.stroke();
+          });
+        }
+
+        positions.forEach((point, index) => {
+          const distance = pointer.active ? Math.hypot(pointer.x - point.x, pointer.y - point.y) : 999;
+          const glow = Math.max(0, 1 - distance / 175);
+          context.fillStyle = `rgba(143, 225, 188, ${.2 + glow * .5})`;
+          context.beginPath();
+          context.arc(point.x, point.y, 1.1 + glow * 1.25, 0, Math.PI * 2);
+          context.fill();
+        });
+
+        if (!reducedMotion) {
+          time += .005;
+          frame = window.requestAnimationFrame(draw);
+        }
+      };
+
+      hero.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = hero.getBoundingClientRect();
+        pointer.x = event.clientX - bounds.left;
+        pointer.y = event.clientY - bounds.top;
+        pointer.active = true;
+        if (reducedMotion) draw();
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        if (reducedMotion) draw();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        window.cancelAnimationFrame(frame);
+        resize();
+      }, { passive: true });
+      resize();
+    })();
+  </script>
+</body>
+</html>
